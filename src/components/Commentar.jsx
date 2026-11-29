@@ -1,55 +1,34 @@
 import React, { useState, useEffect, useRef, useCallback, memo } from 'react';
 import { createClient } from '@supabase/supabase-js';
-import { MessageCircle, UserCircle2, Loader2, AlertCircle, Send, ImagePlus, X, Pin } from 'lucide-react';
+import { MessageCircle, UserCircle2, Loader2, AlertCircle, Send, ImagePlus, X } from 'lucide-react';
 import AOS from "aos";
 import "aos/dist/aos.css";
 import { supabase } from '../supabase';
 
 
-const Comment = memo(({ comment, formatDate, index, isPinned = false }) => (
+const Comment = memo(({ comment, formatDate }) => (
     <div 
-        className={`px-4 pt-4 pb-2 rounded-xl border transition-all group hover:shadow-lg hover:-translate-y-0.5 ${
-            isPinned 
-                ? 'bg-gradient-to-r from-indigo-500/10 to-purple-500/10 border-indigo-500/30 hover:bg-gradient-to-r hover:from-indigo-500/15 hover:to-purple-500/15' 
-                : 'bg-white/5 border-white/10 hover:bg-white/10'
-        }`}
+        className="px-4 pt-4 pb-2 rounded-xl border transition-all group hover:shadow-lg hover:-translate-y-0.5 bg-white/5 border-white/10 hover:bg-white/10"
     >
-        {isPinned && (
-            <div className="flex items-center gap-2 mb-3 text-indigo-400">
-                <Pin className="w-4 h-4" />
-                <span className="text-xs font-medium uppercase tracking-wide">Pinned Comment</span>
-            </div>
-        )}
         <div className="flex items-start gap-3">
             {comment.profile_image ? (
                 <img
                     src={comment.profile_image}
                     alt={`${comment.user_name}'s profile`}
-                    className={`w-10 h-10 rounded-full object-cover border-2 flex-shrink-0  ${
-                        isPinned ? 'border-indigo-500/50' : 'border-indigo-500/30'
-                    }`}
+                    className="w-10 h-10 rounded-full object-cover border-2 border-indigo-500/30 flex-shrink-0"
                     loading="lazy"
                 />
             ) : (
-                <div className={`p-2 rounded-full text-indigo-400 group-hover:bg-indigo-500/30 transition-colors ${
-                    isPinned ? 'bg-indigo-500/30' : 'bg-indigo-500/20'
-                }`}>
+                <div className="p-2 rounded-full text-indigo-400 group-hover:bg-indigo-500/30 transition-colors bg-indigo-500/20">
                     <UserCircle2 className="w-5 h-5" />
                 </div>
             )}
             <div className="flex-grow min-w-0">
                 <div className="flex items-center justify-between gap-4 mb-2">
                     <div className="flex items-center gap-2">
-                        <h4 className={`font-medium truncate ${
-                            isPinned ? 'text-indigo-200' : 'text-white'
-                        }`}>
+                        <h4 className="font-medium truncate text-white">
                             {comment.user_name}
                         </h4>
-                        {isPinned && (
-                            <span className="px-2 py-0.5 text-xs bg-indigo-500/20 text-indigo-300 rounded-full">
-                                Admin
-                            </span>
-                        )}
                     </div>
                     <span className="text-xs text-gray-400 whitespace-nowrap">
                         {formatDate(comment.created_at)}
@@ -227,7 +206,6 @@ const CommentForm = memo(({ onSubmit, isSubmitting, error }) => {
 
 const Komentar = () => {
     const [comments, setComments] = useState([]);
-    const [pinnedComment, setPinnedComment] = useState(null);
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [error, setError] = useState('');
 
@@ -239,33 +217,7 @@ const Komentar = () => {
         });
     }, []);
 
-    // Fetch pinned comment
-    useEffect(() => {
-        const fetchPinnedComment = async () => {
-            try {
-                const { data, error } = await supabase
-                    .from('portfolio_comments')
-                    .select('*')
-                    .eq('is_pinned', true)
-                    .single();
-                
-                if (error && error.code !== 'PGRST116') {
-                    console.error('Error fetching pinned comment:', error);
-                    return;
-                }
-                
-                if (data) {
-                    setPinnedComment(data);
-                }
-            } catch (error) {
-                console.error('Error fetching pinned comment:', error);
-            }
-        };
-
-        fetchPinnedComment();
-    }, []);
-
-    // Fetch regular comments (excluding pinned) and set up real-time subscription
+    // Fetch regular comments (excluding pinned) and set up waktu nyata subscription
     useEffect(() => {
         const fetchComments = async () => {
             const { data, error } = await supabase
@@ -284,7 +236,7 @@ const Komentar = () => {
 
         fetchComments();
 
-        // Set up real-time subscription
+        // Set up waktu nyata subscription
         const subscription = supabase
             .channel('portfolio_comments')
             .on('postgres_changes', 
@@ -377,8 +329,8 @@ const Komentar = () => {
         }).format(date);
     }, []);
 
-    // Calculate total comments (pinned + regular)
-    const totalComments = comments.length + (pinnedComment ? 1 : 0);
+    // Calculate total comments
+    const totalComments = comments.length;
 
     return (
         <div className="w-full bg-gradient-to-b from-white/10 to-white/5 rounded-2xl  backdrop-blur-xl shadow-xl" data-aos="fade-up" data-aos-duration="1000">
@@ -405,20 +357,8 @@ const Komentar = () => {
                 </div>
 
                 <div className="space-y-4 h-[328px] overflow-y-auto overflow-x-hidden custom-scrollbar pt-1 pr-1 " data-aos="fade-up" data-aos-delay="200">
-                    {/* Pinned Comment */}
-                    {pinnedComment && (
-                        <div data-aos="fade-down" data-aos-duration="800">
-                            <Comment 
-                                comment={pinnedComment} 
-                                formatDate={formatDate}
-                                index={0}
-                                isPinned={true}
-                            />
-                        </div>
-                    )}
-                    
                     {/* Regular Comments */}
-                    {comments.length === 0 && !pinnedComment ? (
+                    {comments.length === 0 ? (
                         <div className="text-center py-8" data-aos="fade-in">
                             <UserCircle2 className="w-12 h-12 text-indigo-400 mx-auto mb-3 opacity-50" />
                             <p className="text-gray-400">No comments yet. Start the conversation!</p>
@@ -429,7 +369,7 @@ const Komentar = () => {
                                 key={comment.id} 
                                 comment={comment} 
                                 formatDate={formatDate}
-                                index={index + (pinnedComment ? 1 : 0)}
+                                index={index}
                                 isPinned={false}
                             />
                         ))

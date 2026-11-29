@@ -2,9 +2,9 @@
 
 Hello everyone\! 👋
 
-Let me introduce myself, I'm **Eki Zulfar Rachman**. On this occasion, I'd like to share the portfolio website project that I've developed. built with React and Supabase, featuring a public-facing site and an admin dashboard.
+Let me introduce myself, I'm **Fidelia Ping**. On this occasion, I'd like to share the portfolio website project that I've developed, built with React, local portfolio data, and an optional Supabase admin dashboard.
 
-**Live Demo:** [https://ekizr.com](https://ekizr.com)
+**Live Demo:** [https://finkyyy.com](https://finkyyy.com)
 
 ---
 
@@ -14,7 +14,8 @@ This project is built using modern web technologies:
 
   - **ReactJS** - Frontend framework
   - **Tailwind CSS** - Utility-first CSS framework
-  - **Supabase** - Backend for portfolio data, certificates, and comment system
+  - **Local data** - Projects, certificates, skills, and organizations (`src/data/portfolioData.js`)
+  - **Supabase** - Optional backend for the admin dashboard and comment system
   - **AOS** - Animate On Scroll library
   - **Framer Motion** - Animation library
   - **Lucide** - Icon library
@@ -27,8 +28,8 @@ This project is built using modern web technologies:
 
 | Role | Access |
 |---|---|
-| **Visitor (Public)** | View projects, certificates, and comments — leave a comment |
-| **Admin** | Login to dashboard — full CRUD on projects & certificates — delete & pin/unpin comments |
+| **Visitor (Public)** | View projects, certificates, and comments, and leave a comment |
+| **Admin** | Login to dashboard with full CRUD on projects & certificates, plus delete & pin/unpin comments |
 
 ---
 
@@ -42,7 +43,7 @@ This project is built using modern web technologies:
 ### 1. Clone & Install
 
 ```bash
-git clone https://github.com/EkiZR/Portofolio_V5.git
+git clone https://github.com/finkyyy/Portofolio_V5.git
 cd Portofolio_V5
 npm install
 ```
@@ -59,7 +60,7 @@ VITE_SUPABASE_ANON_KEY=your-supabase-anon-key
 ```
 
 > Find these in your Supabase project under **Settings → API**.  
-> ⚠️ Never commit `.env` to version control — make sure it's in `.gitignore`.
+> ⚠️ Never commit `.env` to version control. Make sure it's in `.gitignore`.
 
 ### 3. Supabase Client (`src/supabase.js`)
 
@@ -245,9 +246,9 @@ INSERT INTO public.portfolio_comments (
   created_at
 )
 SELECT
-  'developed by ekizr. This project is open-source and free to use.',
-  'ekizr',
-  'https://egwzigagwyrmwjsrebzx.supabase.co/storage/v1/object/public/profile-images/profile-images/1771939421615_xx2q8hgya6e.jpeg',
+  'Developed by Fidelia Ping. This project is open-source and free to use.',
+  'fidel',
+  'https://<project-id>.supabase.co/storage/v1/object/public/profile-images/avatar.jpg',
   true,
   now()
 WHERE NOT EXISTS (
@@ -263,13 +264,13 @@ Go to **Table Editor → portfolio_comments → Enable Realtime**.
 
 ### 6. Create Admin Account
 
-**Step 1** — Go to **Authentication → Users → Add User** in Supabase Dashboard, then copy the generated User ID.
+**Step 1**: Go to **Authentication → Users → Add User** in Supabase Dashboard, then copy the generated User ID.
 
-**Step 2** — Run this in the SQL Editor (replace `USER_UUID` with the copied ID):
+**Step 2**: Run this in the SQL Editor (replace `USER_UUID` with the copied ID):
 
 ```sql
 INSERT INTO public.profiles (id, username, role)
-VALUES ('USER_UUID', 'eki', 'admin');
+VALUES ('USER_UUID', 'fidel', 'admin');
 ```
 
 ### 7. Run Locally
@@ -285,17 +286,17 @@ Open `http://localhost:5173` in your browser.
 ## Pages & Features
 
 ### Public (Visitor)
-- **Home** — Hero section, about, skills
-- **Projects** — List of published projects with detail modal
-- **Certificates** — Certificate gallery
-- **Comments** — View all comments, submit a new comment with name and optional profile photo
+- **Home**: Hero section, about, skills
+- **Projects**: List of published projects with detail modal
+- **Certificates**: Certificate gallery
+- **Comments**: View all comments, submit a new comment with name and optional profile photo
 
 ### Admin (Dashboard)
-- **Login Page** — Email & password authentication via Supabase Auth
-- **Dashboard** — Overview panel after login
-- **Projects** — Create, edit, delete projects; manage image, links, features, tech stack, publish status, and order
-- **Certificates** — Upload and delete certificate images
-- **Comments** — View all comments; pin/unpin for highlighting; delete inappropriate comments
+- **Login Page**: Email & password authentication via Supabase Auth
+- **Dashboard**: Overview panel after login
+- **Projects**: Create, edit, delete projects; manage image, links, features, tech stack, publish status, and order
+- **Certificates**: Upload and delete certificate images
+- **Comments**: View all comments; pin/unpin for highlighting; delete inappropriate comments
 
 ---
 
@@ -311,8 +312,8 @@ Upload the contents of the `dist/` folder to your hosting provider.
 
 ## Credits & Contact
 
-**Eki Zulfar Rachman**  
-Website: [eki.my.id](https://ekizr.com) · GitHub: [EkiZR](https://github.com/EkiZR)
+**Fidelia Ping**  
+Website: [finkyyy.com](https://finkyyy.com) · GitHub: [@finkyyy](https://github.com/finkyyy)
 
 Thanks to [LottieFiles](https://lottiefiles.com/free-animation/coding-NWhbxMOVgP) and Claude.
 

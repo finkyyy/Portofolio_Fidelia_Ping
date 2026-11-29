@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="Ilustrasi proyek arsitektur sistem healthtech">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#07160f"/><stop offset="1" stop-color="#0f3b34"/></linearGradient></defs>
+  <rect width="1200" height="630" fill="url(#g)"/>
+  <circle cx="960" cy="520" r="240" fill="#34d399" opacity=".16"/>
+  <circle cx="200" cy="120" r="210" fill="#60a5fa" opacity=".14"/>
+  <g fill="none" stroke="#6ee7b7" stroke-width="8" opacity=".75">
+    <path d="M420 280h80l30-60 45 120 35-60h170"/>
+    <circle cx="420" cy="280" r="10" fill="#6ee7b7"/>
+    <circle cx="780" cy="280" r="10" fill="#6ee7b7"/>
+  </g>
+  <text x="600" y="450" text-anchor="middle" fill="#d1fae5" font-family="Poppins, Arial, sans-serif" font-size="46" font-weight="600">MedTrack</text>
+  <text x="600" y="500" text-anchor="middle" fill="#6ee7b7" font-family="Poppins, Arial, sans-serif" font-size="24">Healthtech Architecture</text>
+</svg>

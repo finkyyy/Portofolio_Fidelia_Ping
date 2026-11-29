@@ -1,9 +1,9 @@
 import React, { useState } from "react"
-import { Modal, IconButton, Box, Fade, Backdrop, Zoom, Typography } from "@mui/material"
+import { Modal, IconButton, Box, Fade, Backdrop, Zoom, Typography, Link } from "@mui/material"
 import CloseIcon from "@mui/icons-material/Close"
 import FullscreenIcon from "@mui/icons-material/Fullscreen"
 
-const Certificate = ({ ImgSertif }) => {
+const Certificate = ({ ImgSertif, Title = "Certificate", Link: certificateLink }) => {
 	const [open, setOpen] = useState(false)
 
 	const handleOpen = () => {
@@ -58,7 +58,7 @@ const Certificate = ({ ImgSertif }) => {
 					<img
 						className="certificate-image"
 						src={ImgSertif}
-						alt="Certificate"
+						alt={Title}
 						style={{
 							width: "100%",
 							height: "auto",
@@ -180,7 +180,7 @@ const Certificate = ({ ImgSertif }) => {
 					{/* Modal Image */}
 					<img
 						src={ImgSertif}
-						alt="Certificate Full View"
+						alt={`${Title} - Full View`}
 						style={{
 							display: "block",
 							maxWidth: "100%",
@@ -189,6 +189,20 @@ const Certificate = ({ ImgSertif }) => {
 							objectFit: "contain",
 						}}
 					/>
+
+					{/* Link ke halaman asli sertifikat */}
+					{certificateLink && (
+						<Box sx={{ textAlign: "center", mt: 1.5 }}>
+							<Link
+								href={certificateLink}
+								target="_blank"
+								rel="noopener noreferrer"
+								onClick={(event) => event.stopPropagation()}
+								sx={{ color: "#c4b5fd", fontSize: 14 }}>
+								Lihat sertifikat asli ↗
+							</Link>
+						</Box>
+					)}
 				</Box>
 			</Modal>
 		</Box>

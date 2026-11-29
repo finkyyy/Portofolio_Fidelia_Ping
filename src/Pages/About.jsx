@@ -1,7 +1,21 @@
-import React, { useEffect, useState, memo, useMemo } from "react"
-import { FileText, Code, Award, Globe, ArrowUpRight, Sparkles, UserCheck } from "lucide-react"
+import React, { useEffect, memo, useMemo } from "react"
+import {
+  FileText,
+  Code,
+  ArrowUpRight,
+  Sparkles,
+  Layers,
+  Network,
+  Server,
+  MonitorSmartphone,
+  Cloud,
+  Brain,
+  BookOpen,
+  Handshake,
+} from "lucide-react"
 import AOS from 'aos'
 import 'aos/dist/aos.css'
+import { PROJECTS, ORGANIZATIONS, SKILL_CATEGORIES, CV } from "../data/portfolioData"
 
 // Memoized Components
 const Header = memo(() => (
@@ -113,43 +127,6 @@ const StatCard = memo(({ icon: Icon, color, value, label, description, animation
 ));
 
 const AboutPage = () => {
-  // Memoized calculations
-  const [stats, setStats] = useState({
-    totalProjects: 0,
-    totalCertificates: 0,
-    YearExperience: 0,
-  });
-
-  useEffect(() => {
-    const updateStats = () => {
-      const storedProjects = JSON.parse(localStorage.getItem("projects") || "[]");
-      const storedCertificates = JSON.parse(localStorage.getItem("certificates") || "[]");
-      
-      const startDate = new Date("2021-11-06");
-      const today = new Date();
-      const experience = today.getFullYear() - startDate.getFullYear() -
-        (today < new Date(today.getFullYear(), startDate.getMonth(), startDate.getDate()) ? 1 : 0);
-
-      setStats({
-        totalProjects: storedProjects.length,
-        totalCertificates: storedCertificates.length,
-        YearExperience: experience
-      });
-    };
-
-    updateStats();
-
-    window.addEventListener('storage', updateStats);
-    window.addEventListener('portfolioDataUpdated', updateStats);
-
-    return () => {
-      window.removeEventListener('storage', updateStats);
-      window.removeEventListener('portfolioDataUpdated', updateStats);
-    };
-  }, []);
-
-  const { totalProjects, totalCertificates, YearExperience } = stats;
-
   // Optimized AOS initialization
   useEffect(() => {
     const initAOS = () => {
@@ -174,33 +151,33 @@ const AboutPage = () => {
     };
   }, []);
 
-  // Memoized stats data
+  // Statistik sinkron dengan data lokal di src/data/portfolioData.js
   const statsData = useMemo(() => [
     {
       icon: Code,
       color: "from-[#6366f1] to-[#a855f7]",
-      value: totalProjects,
+      value: PROJECTS.length,
       label: "Total Projects",
-      description: "Innovative web solutions crafted",
+      description: "Solusi digital yang dibangun",
       animation: "fade-right",
     },
     {
-      icon: Award,
+      icon: Network,
       color: "from-[#a855f7] to-[#6366f1]",
-      value: totalCertificates,
-      label: "Certificates",
-      description: "Professional skills validated",
+      value: ORGANIZATIONS.length,
+      label: "Organization Roles",
+      description: "Peran organisasi & kepemimpinan",
       animation: "fade-up",
     },
     {
-      icon: Globe,
+      icon: Layers,
       color: "from-[#6366f1] to-[#a855f7]",
-      value: YearExperience,
-      label: "Years of Experience",
-      description: "Continuous learning journey",
+      value: SKILL_CATEGORIES.length,
+      label: "Skill Areas",
+      description: "Fokus keahlian teknis",
       animation: "fade-left",
     },
-  ], [totalProjects, totalCertificates, YearExperience]);
+  ], []);
 
   return (
     <div
@@ -229,7 +206,7 @@ const AboutPage = () => {
                 data-aos-duration="1300"
                 itemProp="name"
               >
-                Eki Zulfar Rachman
+                Fidelia Ping
               </span>
             </h2>
             
@@ -238,8 +215,9 @@ const AboutPage = () => {
               data-aos="fade-right"
               data-aos-duration="1500"
             >
-        Saya adalah mahasiswa Teknik Informatika yang berfokus pada pengembangan Front-End. 
-Saya berfokus pada penciptaan pengalaman digital yang menarik dan selalu berupaya memberikan solusi terbaik dalam setiap proyek yang saya kerjakan.
+        Halo! Saya Fidelia Ping (akrab disapa Piping), seorang Full Stack Developer dan mahasiswi Informatika di Universitas Teknologi Digital Indonesia (UTDI), Yogyakarta.
+        <br /><br />
+        Saya memiliki ketertarikan mendalam pada pengembangan ekosistem perangkat lunak secara menyeluruh mulai dari merancang antarmuka pengguna yang responsif dan intuitif hingga membangun arsitektur backend yang andal, efisien, dan siap dikembangkan. Bagi saya, menulis kode bukan sekadar membuat fitur berjalan, tetapi menciptakan solusi digital yang rapi, terstruktur, dan berdampak nyata bagi penggunanya.
                   </p>
 
                {/* Quote Section */}
@@ -265,7 +243,12 @@ Saya berfokus pada penciptaan pengalaman digital yang menarik dan selalu berupay
       </div>
 
             <div className="flex flex-col lg:flex-row items-center lg:items-start gap-4 lg:gap-4 lg:px-0 w-full">
-              <a href="https://drive.google.com/drive/folders/1BOm51Grsabb3zj6Xk27K-iRwI1zITcpo" className="w-full lg:w-auto">
+              <a
+                href={CV.Img}
+                download="Fidelia_Ping_CV.jpg"
+                title={CV.Title}
+                className="w-full lg:w-auto"
+              >
               <button 
                 data-aos="fade-up"
                 data-aos-duration="800"
@@ -287,6 +270,98 @@ Saya berfokus pada penciptaan pengalaman digital yang menarik dan selalu berupay
           </div>
 
           <ProfileImage />
+        </div>
+
+        {/* Fokus & Keahlian Teknis */}
+        <div className="mt-16">
+          <h3
+            className="text-2xl md:text-3xl font-semibold text-transparent bg-clip-text bg-gradient-to-r from-[#6366f1] to-[#a855f7] mb-6"
+            data-aos="fade-up"
+          >
+            Fokus &amp; Keahlian Teknis
+          </h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            {SKILL_CATEGORIES.map((category, index) => {
+              const Icon = [Server, MonitorSmartphone, Cloud, Brain][index];
+              return (
+                <div
+                  key={category.title}
+                  data-aos="fade-up"
+                  data-aos-delay={index * 100}
+                  className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 md:p-6 backdrop-blur-md hover:border-purple-500/40 transition-colors"
+                >
+                  <div className="flex items-center gap-3 mb-3">
+                    <div className="p-2 rounded-xl bg-gradient-to-br from-[#6366f1]/30 to-[#a855f7]/30">
+                      <Icon className="w-5 h-5 text-purple-200" />
+                    </div>
+                    <h4 className="text-lg font-semibold text-white">{category.title}</h4>
+                  </div>
+                  <p className="text-sm text-gray-400 leading-relaxed">{category.description}</p>
+                  <div className="flex flex-wrap gap-2 mt-4">
+                    {category.items.map((item) => (
+                      <span
+                        key={item}
+                        className="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-gray-300"
+                      >
+                        {item}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Pengalaman Organisasi */}
+        <div className="mt-16">
+          <h3
+            className="text-2xl md:text-3xl font-semibold text-transparent bg-clip-text bg-gradient-to-r from-[#6366f1] to-[#a855f7] mb-6"
+            data-aos="fade-up"
+          >
+            Pengalaman Organisasi
+          </h3>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {ORGANIZATIONS.map((org, index) => {
+              const Icon = [BookOpen, Network, Handshake][index];
+              return (
+                <div
+                  key={org.name}
+                  data-aos="fade-up"
+                  data-aos-delay={index * 100}
+                  className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 backdrop-blur-md hover:border-purple-500/40 transition-colors"
+                >
+                  {org.Img ? (
+                    <a
+                      href={org.Img}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="block mb-4 rounded-xl overflow-hidden bg-slate-900/50 border border-white/10 h-48 sm:h-56"
+                      aria-label={`Lihat foto ${org.name}`}
+                    >
+                      <img
+                        src={org.Img}
+                        alt={`Foto ${org.name}`}
+                        loading="lazy"
+                        className="w-full h-full object-contain p-2"
+                      />
+                    </a>
+                  ) : (
+                    <div className="mb-4 h-48 sm:h-56 rounded-xl border border-white/10 bg-gradient-to-br from-[#6366f1]/25 to-[#a855f7]/25 flex items-center justify-center">
+                      <Icon className="w-12 h-12 text-purple-200/80" />
+                    </div>
+                  )}
+                  <div className="mb-3">
+                    <span className="border-l-2 border-purple-400/60 pl-2 text-xs uppercase tracking-wider text-purple-300">
+                      {org.role}
+                    </span>
+                  </div>
+                  <h4 className="text-base font-semibold text-white leading-snug">{org.name}</h4>
+                  <p className="text-sm text-gray-400 leading-relaxed mt-2">{org.description}</p>
+                </div>
+              );
+            })}
+          </div>
         </div>
 
         <a href="#Portofolio">

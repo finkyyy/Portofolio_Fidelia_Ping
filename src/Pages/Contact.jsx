@@ -8,6 +8,9 @@ import AOS from "aos";
 import "aos/dist/aos.css";
 import axios from "axios";
 
+// Penerima pesan dari FormSubmit.
+const CONTACT_EMAIL = "pingfidelia@gmail.com";
+
 const ContactPage = () => {
   const [formData, setFormData] = useState({
     name: "",
@@ -32,6 +35,7 @@ const ContactPage = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
     setIsSubmitting(true);
 
     Swal.fire({
@@ -44,8 +48,7 @@ const ContactPage = () => {
     });
 
     try {
-      // Ganti dengan email Anda di FormSubmit
-      const formSubmitUrl = 'https://formsubmit.co/ekizulfarrachman@gmail.com';
+      const formSubmitUrl = `https://formsubmit.co/${CONTACT_EMAIL}`;
       
       // Siapkan data form untuk FormSubmit
       const submitData = new FormData();

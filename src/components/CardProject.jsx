@@ -3,14 +3,9 @@ import { Link } from "react-router-dom";
 import { ExternalLink, ArrowRight } from "lucide-react";
 import { toSlug } from "../utils/slug";
 
-const CardProject = ({ Img, Title, Description, Link: ProjectLink, id }) => {
-  const handleLiveDemo = (e) => {
-    if (!ProjectLink) {
-      console.log("ProjectLink kosong");
-      e.preventDefault();
-      alert("Live demo link is not available");
-    }
-  };
+const CardProject = ({ Img, Title, Description, Link: ProjectLink, Github, id, slug }) => {
+  // Tanpa live demo, tombol tetap berguna dengan mengarah ke repository GitHub.
+  const demoLink = ProjectLink || Github;
 
   const handleDetails = (e) => {
     if (!id) {
@@ -44,15 +39,16 @@ const CardProject = ({ Img, Title, Description, Link: ProjectLink, id }) => {
             </p>
 
             <div className="pt-4 flex items-center justify-between">
-              {ProjectLink ? (
+              {demoLink ? (
                 <a
-                  href={ProjectLink || "#"}
+                  href={demoLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={handleLiveDemo}
                   className="inline-flex items-center space-x-2 text-blue-400 hover:text-blue-300 transition-colors duration-200"
                 >
-                  <span className="text-sm font-medium">Live Demo</span>
+                  <span className="text-sm font-medium">
+                    {ProjectLink ? "Live Demo" : "Source Code"}
+                  </span>
                   <ExternalLink className="w-4 h-4" />
                 </a>
               ) : (
@@ -63,7 +59,7 @@ const CardProject = ({ Img, Title, Description, Link: ProjectLink, id }) => {
 
               {id ? (
                 <Link
-                  to={`/project/${toSlug(Title)}`}
+                  to={`/project/${slug || toSlug(Title)}`}
                   onClick={handleDetails}
                   className="inline-flex items-center space-x-2 px-4 py-2 rounded-lg bg-white/5 hover:bg-white/10 text-white/90 transition-all duration-200 hover:scale-105 active:scale-95 focus:outline-none focus:ring-2 focus:ring-purple-500/50"
                 >

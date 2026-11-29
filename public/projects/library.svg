@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="Ilustrasi proyek sistem perpustakaan">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0b1026"/><stop offset="1" stop-color="#2b1b5e"/></linearGradient></defs>
+  <rect width="1200" height="630" fill="url(#g)"/>
+  <circle cx="960" cy="120" r="220" fill="#6366f1" opacity=".18"/>
+  <circle cx="200" cy="560" r="260" fill="#a855f7" opacity=".14"/>
+  <g fill="none" stroke="#a5b4fc" stroke-width="8" opacity=".65">
+    <rect x="470" y="180" width="260" height="190" rx="18"/>
+    <path d="M500 230h200M500 270h200M500 310h140"/>
+  </g>
+  <text x="600" y="450" text-anchor="middle" fill="#e0e7ff" font-family="Poppins, Arial, sans-serif" font-size="44" font-weight="600">Library System</text>
+  <text x="600" y="500" text-anchor="middle" fill="#a5b4fc" font-family="Poppins, Arial, sans-serif" font-size="24">Laravel · MySQL</text>
+</svg>
