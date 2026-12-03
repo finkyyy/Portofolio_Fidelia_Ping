@@ -4,7 +4,7 @@ Hello everyone\! 👋
 
 Let me introduce myself, I'm **Fidelia Ping**. On this occasion, I'd like to share the portfolio website project that I've developed, built with React, local portfolio data, and an optional Supabase admin dashboard.
 
-**Live Demo:** [https://finkyyy.com](https://finkyyy.com)
+**Live Demo:** http://bit.ly/Fidelia_Ping
 
 ---
 
