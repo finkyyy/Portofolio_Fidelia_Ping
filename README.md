@@ -1,10 +1,10 @@
-# Portfolio V5
+# Portfolio Me
 
 Hello everyone\! 👋
 
 Let me introduce myself, I'm **Fidelia Ping**. On this occasion, I'd like to share the portfolio website project that I've developed, built with React, local portfolio data, and an optional Supabase admin dashboard.
 
-**Live Demo:** http://bit.ly/Fidelia_Ping
+**Live Demo:** https://bit.ly/Fidelia_Ping / https://portofolio-fidelia-ping.pingfidelia.workers.dev/#Portofolio
 
 ---
 
